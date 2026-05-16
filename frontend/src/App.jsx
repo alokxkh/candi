@@ -32,15 +32,22 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 font-sans">
-      <header className="bg-indigo-600 shadow-md py-6 mb-8">
+    <div className="min-h-screen text-gray-900 font-sans pb-12">
+      <header className="glass-header sticky top-0 z-50 shadow-lg py-5 mb-10 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">AI Recruiter 🤖</h1>
-          <p className="text-indigo-100 font-medium">Smart Candidate Shortlisting</p>
+          <div className="flex items-center gap-3">
+            <span className="text-4xl animate-float block">🤖</span>
+            <h1 className="text-3xl font-extrabold text-white tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-indigo-200">
+              AI Recruiter
+            </h1>
+          </div>
+          <p className="hidden sm:block text-indigo-100 font-medium tracking-wide bg-indigo-900/30 px-4 py-1.5 rounded-full border border-indigo-400/30">
+            Smart Candidate Shortlisting
+          </p>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Left Column: Forms */}
