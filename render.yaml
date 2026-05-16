@@ -1,0 +1,26 @@
+services:
+  # Backend Node.js Server
+  - type: web
+    name: candi-backend
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node server.js
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false # Set this in the Render dashboard securely
+      - key: OPENROUTER_API_KEY
+        sync: false # Set this in the Render dashboard securely
+      - key: FRONTEND_URL
+        value: https://candi-frontend.onrender.com # Change this once frontend is deployed
+
+  # Frontend React App
+  - type: web
+    name: candi-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://candi-backend.onrender.com # Change this to the backend URL once deployed
